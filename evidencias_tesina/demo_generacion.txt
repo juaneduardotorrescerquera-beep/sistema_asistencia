@@ -1,0 +1,13 @@
+python.exe : Using the development SECRET_KEY; configure a random secret before deployment.
+En línea: 2 Carácter: 1
++ & '.\venv\Scripts\python.exe' '.\evidencias_tesina\generar_demo.py' * ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Using the devel...ore deployment.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+database=C:\sistema_asistencia\evidencias_tesina\04_datos_demo.sqlite
+workers=15; sites=3; weekdays=20
+marks=600
+report_worker=Trabajador de prueba 01
+report_period=2026-11-04..2026-12-01
+xlsx=C:\sistema_asistencia\evidencias_tesina\04_datos_demo.xlsx

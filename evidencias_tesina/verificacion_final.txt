@@ -1,0 +1,12 @@
+excel_http_status= 200 content_type= application/vnd.openxmlformats-officedocument.spreadsheetml.sheet bytes= 6824
+excel_sheet= Reporte de Horas worker= Trabajador de prueba 01 period= 2026-11-04 a 2026-12-01
+trabajadores = 16
+ubicaciones_permitidas = 3
+marcaciones = 600
+consentimientos = 2
+registro_auditoria = 1
+tardanzas= 50
+fuera_geocerca= 11
+similitud_menor_06= 4
+capturas_png= 13
+capturas_validas= 13

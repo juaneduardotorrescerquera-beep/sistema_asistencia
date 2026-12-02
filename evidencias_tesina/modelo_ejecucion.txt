@@ -1,0 +1,20 @@
+scikit-learn=1.9.1
+registros=500; variables_predictoras=4
+clases={0: 349, 1: 151}
+entrenamiento=400; prueba=100
+hiperparametros=n_estimators:100, max_depth:5, random_state:42
+accuracy=0.650000
+precision=0.500000
+sensibilidad_recall=0.057143
+f1=0.102564
+matriz_confusion TN=63 FP=2 FN=33 TP=2
+importancia_variables:
+  distancia_promedio_m=0.37440420
+  hora_entrada_habitual=0.28881088
+  tardanzas_previas_mes=0.23444344
+  dia_semana=0.10234148
+validacion_cruzada_5_pliegues (media, desviacion_std):
+  accuracy=0.698000, 0.019391; pliegues=[0.69, 0.68, 0.71, 0.73, 0.68]
+  precision=0.573214, 0.224591; pliegues=[0.4, 0.4375, 0.6, 1.0, 0.42857142857142855]
+  recall=0.119355, 0.058355; pliegues=[0.06666666666666667, 0.23333333333333334, 0.1, 0.1, 0.0967741935483871]
+  f1=0.185955, 0.063512; pliegues=[0.11428571428571428, 0.30434782608695654, 0.17142857142857143, 0.18181818181818182, 0.15789473684210525]

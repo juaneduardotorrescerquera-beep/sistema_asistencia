@@ -1,0 +1,138 @@
+python.exe : Using the development SECRET_KEY; configure a random secret before deployment.
+En línea: 2 Carácter: 97
++ ... ed.sqlite'; & '.\venv\Scripts\python.exe' -m unittest discover -s tes ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Using the devel...ore deployment.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_admin_alerts_return_recent_high_risk_entries 
+(test_asistencia.MarcarAsistenciaTests.test_admin_alerts_return_recent_high_risk_entries) ... ok
+test_admin_can_mark_own_attendance (test_asistencia.MarcarAsistenciaTests.test_admin_can_mark_own_attendance) ... ok
+test_admin_can_read_other_workers_attendance 
+(test_asistencia.MarcarAsistenciaTests.test_admin_can_read_other_workers_attendance) ... ok
+test_attendance_query_applies_inclusive_date_range 
+(test_asistencia.MarcarAsistenciaTests.test_attendance_query_applies_inclusive_date_range) ... ok
+test_geofence_only_accepts_sites_assigned_to_the_worker 
+(test_asistencia.MarcarAsistenciaTests.test_geofence_only_accepts_sites_assigned_to_the_worker) ... 
+C:\sistema_asistencia\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:377: ResourceWarning: unclosed database in 
+<sqlite3.Connection object at 0x00000275B8326E30>
+  list(co.co_varnames[:nargs]),
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_hours_add_multiple_entry_exit_pairs_in_same_day 
+(test_asistencia.MarcarAsistenciaTests.test_hours_add_multiple_entry_exit_pairs_in_same_day) ... ok
+test_markings_without_a_schedule_are_not_blocked 
+(test_asistencia.MarcarAsistenciaTests.test_markings_without_a_schedule_are_not_blocked) ... ok
+test_overnight_hours_are_attributed_to_the_entry_date 
+(test_asistencia.MarcarAsistenciaTests.test_overnight_hours_are_attributed_to_the_entry_date) ... ok
+test_predictor_only_receives_entries_from_current_month 
+(test_asistencia.MarcarAsistenciaTests.test_predictor_only_receives_entries_from_current_month) ... ok
+test_rechaza_marcar_por_otro_trabajador_antes_de_consultar_la_base 
+(test_asistencia.MarcarAsistenciaTests.test_rechaza_marcar_por_otro_trabajador_antes_de_consultar_la_base) ... ok
+test_rejects_consecutive_markings_of_the_same_type 
+(test_asistencia.MarcarAsistenciaTests.test_rejects_consecutive_markings_of_the_same_type) ... ok
+test_report_includes_previous_night_exit_for_selected_date_range 
+(test_asistencia.MarcarAsistenciaTests.test_report_includes_previous_night_exit_for_selected_date_range) ... ok
+test_schedule_status_classifies_on_time_late_early_and_outside_entries 
+(test_asistencia.MarcarAsistenciaTests.test_schedule_status_classifies_on_time_late_early_and_outside_entries) ... ok
+test_schedule_status_supports_overnight_shifts 
+(test_asistencia.MarcarAsistenciaTests.test_schedule_status_supports_overnight_shifts) ... ok
+test_worker_can_read_own_attendance (test_asistencia.MarcarAsistenciaTests.test_worker_can_read_own_attendance) ... ok
+test_worker_cannot_read_another_workers_attendance 
+(test_asistencia.MarcarAsistenciaTests.test_worker_cannot_read_another_workers_attendance) ... ok
+test_worker_location_list_contains_only_assigned_sites 
+(test_asistencia.MarcarAsistenciaTests.test_worker_location_list_contains_only_assigned_sites) ... 
+C:\sistema_asistencia\venv\Lib\site-packages\sqlalchemy\sql\type_api.py:975: ResourceWarning: unclosed database in 
+<sqlite3.Connection object at 0x000002759F4FEF20>
+  def _dialect_info(self, dialect: Dialect) -> _TypeMemoDict:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\sistema_asistencia\venv\Lib\site-packages\sqlalchemy\sql\type_api.py:975: ResourceWarning: unclosed database in 
+<sqlite3.Connection object at 0x000002759F59C040>
+  def _dialect_info(self, dialect: Dialect) -> _TypeMemoDict:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_admin_accounts_can_be_created_by_an_existing_admin 
+(test_auth_router.CurrentProfileTests.test_admin_accounts_can_be_created_by_an_existing_admin) ... ok
+test_admin_can_use_admin_dependencies (test_auth_router.CurrentProfileTests.test_admin_can_use_admin_dependencies) ... 
+ok
+test_non_admin_cannot_use_admin_dependencies 
+(test_auth_router.CurrentProfileTests.test_non_admin_cannot_use_admin_dependencies) ... ok
+test_password_change_rejects_an_incorrect_current_password 
+(test_auth_router.CurrentProfileTests.test_password_change_rejects_an_incorrect_current_password) ... ok
+test_profile_endpoint_returns_the_authenticated_worker 
+(test_auth_router.CurrentProfileTests.test_profile_endpoint_returns_the_authenticated_worker) ... ok
+test_worker_can_change_password_after_current_password_is_verified 
+(test_auth_router.CurrentProfileTests.test_worker_can_change_password_after_current_password_is_verified) ... ok
+test_worker_response_does_not_expose_stored_photo_path 
+(test_auth_router.CurrentProfileTests.test_worker_response_does_not_expose_stored_photo_path) ... ok
+test_admin_routes_depend_on_admin_guard 
+(test_authorization.EndpointAuthorizationTests.test_admin_routes_depend_on_admin_guard) ... ok
+test_location_creation_uses_admin_guard 
+(test_authorization.EndpointAuthorizationTests.test_location_creation_uses_admin_guard) ... ok
+test_worker_can_only_read_own_schedule 
+(test_authorization.EndpointAuthorizationTests.test_worker_can_only_read_own_schedule) ... ok
+test_worker_location_assignment_requires_admin 
+(test_authorization.EndpointAuthorizationTests.test_worker_location_assignment_requires_admin) ... ok
+test_worker_location_read_requires_authenticated_account 
+(test_authorization.EndpointAuthorizationTests.test_worker_location_read_requires_authenticated_account) ... ok
+test_geofence_includes_points_at_or_inside_radius 
+(test_geofencing.GeofencingTests.test_geofence_includes_points_at_or_inside_radius) ... ok
+test_one_degree_of_latitude_is_about_111_kilometres 
+(test_geofencing.GeofencingTests.test_one_degree_of_latitude_is_about_111_kilometres) ... ok
+test_rejects_coordinates_outside_geographic_ranges 
+(test_geofencing.GeofencingTests.test_rejects_coordinates_outside_geographic_ranges) ... ok
+test_rejects_non_positive_geofence_radius (test_geofencing.GeofencingTests.test_rejects_non_positive_geofence_radius) 
+... ok
+test_same_coordinates_have_zero_distance (test_geofencing.GeofencingTests.test_same_coordinates_have_zero_distance) 
+... ok
+test_health_reports_database_connection (test_health.HealthTests.test_health_reports_database_connection) ... ok
+test_health_reports_unavailable_database (test_health.HealthTests.test_health_reports_unavailable_database) ... Health 
+check could not reach the database.
+Traceback (most recent call last):
+  File "C:\sistema_asistencia\app\main.py", line 137, in health
+    db.execute(text("SELECT 1"))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\eduto\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\eduto\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\eduto\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 1228, in _execute_mock_call
+    raise effect
+sqlalchemy.exc.OperationalError: (builtins.Exception) 
+[SQL: SELECT 1]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+ok
+test_excel_has_clear_metadata_filters_totals_and_incomplete_status 
+(test_reporte_excel.ReporteExcelTests.test_excel_has_clear_metadata_filters_totals_and_incomplete_status) ... ok
+test_admin_can_assign_multiple_locations_and_worker_can_read_only_own 
+(test_trabajadores.ActualizarTrabajadorTests.test_admin_can_assign_multiple_locations_and_worker_can_read_only_own) 
+... ok
+test_admin_can_change_another_admin_role_without_locking_out_system 
+(test_trabajadores.ActualizarTrabajadorTests.test_admin_can_change_another_admin_role_without_locking_out_system) ... 
+ok
+test_admin_can_edit_worker_profile_and_reset_password 
+(test_trabajadores.ActualizarTrabajadorTests.test_admin_can_edit_worker_profile_and_reset_password) ... ok
+test_admin_can_replace_weekly_schedule_and_worker_can_read_it 
+(test_trabajadores.ActualizarTrabajadorTests.test_admin_can_replace_weekly_schedule_and_worker_can_read_it) ... ok
+test_admin_cannot_take_duplicate_email_or_document 
+(test_trabajadores.ActualizarTrabajadorTests.test_admin_cannot_take_duplicate_email_or_document) ... ok
+test_assigning_unknown_location_is_rejected_without_changing_assignments 
+(test_trabajadores.ActualizarTrabajadorTests.test_assigning_unknown_location_is_rejected_without_changing_assignments) 
+... ok
+test_empty_update_is_rejected (test_trabajadores.ActualizarTrabajadorTests.test_empty_update_is_rejected) ... ok
+test_last_admin_cannot_be_demoted_or_deactivated 
+(test_trabajadores.ActualizarTrabajadorTests.test_last_admin_cannot_be_demoted_or_deactivated) ... ok
+test_weekly_schedule_rejects_duplicate_days_and_invalid_times 
+(test_trabajadores.ActualizarTrabajadorTests.test_weekly_schedule_rejects_duplicate_days_and_invalid_times) ... ok
+test_worker_cannot_read_another_workers_schedule 
+(test_trabajadores.ActualizarTrabajadorTests.test_worker_cannot_read_another_workers_schedule) ... ok
+test_worker_profile_response_includes_its_assigned_schedule 
+(test_trabajadores.ActualizarTrabajadorTests.test_worker_profile_response_includes_its_assigned_schedule) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 0.949s
+
+OK
+<sys>:0: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x00000275B81CA020>

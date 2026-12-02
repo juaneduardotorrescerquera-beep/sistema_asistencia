@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14284B">
+<link rel="icon" href="/panel/matl-favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/panel/assets/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/panel/assets/Inter-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<title>Panel de Asistencia - MATL Security and Network</title>
+<style>
+    @font-face { font-family: "Inter"; src: url("/panel/assets/Inter-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Inter"; src: url("/panel/assets/Inter-SemiBold.ttf") format("truetype"); font-weight: 600 700; font-display: swap; }
+    :root {
+        color-scheme: light;
+        --ink: #1C2430;
+        --muted: #5B6472;
+        --forest: #14284B;
+        --forest-dark: #0E1D38;
+        --lime: #2F6DB5;
+        --paper: #F4F5F7;
+        --surface: #ffffff;
+        --line: #E3E6EA;
+        --amber: #B7791F;
+        --red: #B3443A;
+        --green: #2E7D5B;
+        --shadow: 0 8px 20px rgba(20, 40, 75, .035);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: radial-gradient(ellipse at 52% -15%, #ffffff 0, var(--paper) 55%); }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+    .contenedor { width: min(1480px, 100%); min-height: 100vh; margin: 0 auto; padding: 24px clamp(18px, 3.2vw, 48px) 60px; }
+    .masthead { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid rgba(48, 71, 63, .11); }
+    .marca { display: flex; align-items: center; gap: 12px; }
+    .marca-logo { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; }
+    .marca-simbolo { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 14px; background: var(--forest); color: var(--lime); font-size: 15px; font-weight: 750; letter-spacing: -.7px; box-shadow: 0 5px 14px rgba(23, 76, 67, .18); }
+    .marca-nombre { font-size: 16px; font-weight: 700; letter-spacing: -.35px; }
+    .marca-subtitulo, .microcopy, .eyebrow { color: var(--muted); font-size: 11px; letter-spacing: .13em; text-transform: uppercase; }
+    .encabezado-sesion { display: flex; align-items: center; gap: 12px; }
+    dialog { width: min(440px, calc(100% - 32px)); padding: 24px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); box-shadow: 0 16px 48px rgba(20, 35, 30, .18); }
+    dialog::backdrop { background: rgba(15, 25, 22, .42); }
+    .avatar { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: #e7eadb; color: var(--forest); font-weight: 700; }
+    .contenedor-titulos { padding: 40px 0 25px; }
+    .eyebrow { display: flex; align-items: center; gap: 8px; color: #687671; font-weight: 650; }
+    .eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: #82a260; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin: 10px 0 8px; font-size: clamp(36px, 4.2vw, 52px); font-weight: 650; line-height: 1.05; letter-spacing: -2.1px; }
+    h2 { font-size: 25px; font-weight: 650; letter-spacing: -.8px; }
+    h3 { margin-bottom: 15px; font-size: 15px; font-weight: 650; letter-spacing: -.2px; }
+    .descripcion { margin-bottom: 0; color: var(--muted); font-size: 15px; }
+    .workspace { display: grid; grid-template-columns: 218px minmax(0, 1fr); gap: 24px; align-items: start; }
+    .rail { position: sticky; top: 18px; padding: 10px; border: 1px solid rgba(55, 76, 67, .08); border-radius: 20px; background: rgba(255, 255, 255, .75); box-shadow: 0 6px 20px rgba(31, 52, 44, .035); }
+    .rail-etiqueta { padding: 10px 10px 12px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .rail a { display: flex; align-items: center; gap: 11px; margin: 3px 0; padding: 11px 10px; border-radius: 12px; color: #596861; font-size: 13px; font-weight: 550; text-decoration: none; transition: background .16s ease, color .16s ease; }
+    .rail a:hover { background: #f1f5f2; color: var(--forest); }
+    .rail a.activo { background: #eaf1ed; color: var(--forest); font-weight: 650; }
+    .rail-icono { width: 19px; text-align: center; font-size: 15px; }
+    .contenido { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 18px; }
+    .tarjeta { padding: clamp(20px, 2.5vw, 30px); border: 1px solid rgba(46, 67, 57, .075); border-radius: 20px; background: rgba(255, 255, 255, .94); box-shadow: var(--shadow); scroll-margin-top: 20px; }
+    .tarjeta-cabecera { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 17px; }
+    .tarjeta-cabecera h2, .tarjeta-cabecera h3 { margin: 0; }
+    .tarjeta-ayuda { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+    .estadisticas { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 13px; }
+    .indicador { min-height: 116px; padding: 19px; border: 1px solid var(--line); border-radius: 17px; background: rgba(255, 255, 255, .92); }
+    .indicador-label { color: var(--muted); font-size: 12px; font-weight: 550; }
+    .indicador-valor { display: block; margin: 11px 0 5px; font-size: 32px; font-weight: 650; letter-spacing: -1.3px; font-variant-numeric: tabular-nums; }
+    .indicador-nota { color: var(--muted); font-size: 11px; }
+    .indicador.acento { background: linear-gradient(145deg, #1d5a4e, #143f38); color: white; border-color: transparent; box-shadow: 0 10px 24px rgba(23, 76, 67, .15); }
+    .indicador.acento .indicador-label, .indicador.acento .indicador-nota { color: #d0d8ca; }
+    .acciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 12px; align-items: end; }
+    .campo { min-width: 130px; margin: 12px 0; }
+    .campo label, .acciones label { display: block; margin: 0 0 7px; color: #58665e; font-size: 12px; font-weight: 600; letter-spacing: -.08px; }
+    .campo input, .campo select, .acciones input, .acciones select, .login-box input {
+        min-height: 44px; padding: 10px 12px; border: 1px solid #dfe4e0; border-radius: 11px; outline: none; background: #fff; color: var(--ink); transition: border-color .16s, box-shadow .16s;
+    }
+    input:focus, select:focus { border-color: #749588; box-shadow: 0 0 0 3px rgba(73, 123, 105, .13); }
+    .campo input, .campo select { width: 100%; }
+    .acciones > .campo { min-width: 0; margin: 0; }
+    .acciones input[type="file"] { width: 100%; padding: 7px; font-size: 12px; }
+    .horario-semanal { grid-column: 1 / -1; min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(145deg, #fbfcfa, #f5f8f5); }
+    .horario-semanal h4 { margin: 0; font-size: 15px; }
+    .horario-semanal > .tarjeta-ayuda { margin: 5px 0 15px; }
+    .horario-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 11px; }
+    .horario-dia { min-width: 0; padding: 13px; border: 1px solid #e3e9e4; border-radius: 14px; background: white; box-shadow: 0 2px 8px rgba(30, 54, 43, .035); transition: border-color .16s, background .16s, box-shadow .16s; }
+    .horario-dia-activo { border-color: #abc5b6; background: #fcfefc; box-shadow: 0 3px 12px rgba(30, 81, 63, .07); }
+    .horario-dia-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .horario-dia-nombre { color: var(--ink); font-size: 14px; font-weight: 650; }
+    .horario-selector { display: inline-flex !important; align-items: center; gap: 8px !important; color: #64736b !important; cursor: pointer; font-size: 11px !important; font-weight: 550 !important; }
+    .horario-selector input[type="checkbox"] { width: 17px; height: 17px; min-height: 17px; margin: 0; accent-color: var(--forest); }
+    .horario-campos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .horario-campo { min-width: 0; }
+    .horario-campo label { display: block; margin: 0 0 5px; color: #78847d; font-size: 10px; font-weight: 650; }
+    .horario-campo input { width: 100%; min-width: 0; min-height: 42px; padding: 8px 9px; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .horario-dia:not(.horario-dia-activo) .horario-campo input { background: #f7f8f7; color: #69766e; }
+    .ubicaciones-asignacion { grid-column: 1 / -1; min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: #fbfcfa; }
+    .ubicaciones-asignacion h4 { margin: 0; font-size: 15px; }
+    .ubicaciones-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 8px; margin-top: 12px; }
+    .ubicacion-opcion { display: flex !important; min-width: 0; align-items: flex-start !important; gap: 10px !important; margin: 0 !important; padding: 12px; border: 1px solid #e3e9e4; border-radius: 12px; background: white; cursor: pointer; }
+    .ubicacion-opcion input { width: 17px; height: 17px; min-height: 17px; flex: 0 0 auto; margin: 1px 0 0; accent-color: var(--forest); }
+    .ubicacion-opcion span { min-width: 0; }
+    .ubicacion-opcion strong, .ubicacion-opcion small { display: block; }
+    .ubicacion-opcion strong { color: var(--ink); font-size: 12px; }
+    .ubicacion-opcion small { margin-top: 3px; color: var(--muted); font-size: 10px; font-weight: 450; }
+    .login-box { max-width: 490px; margin: 36px auto; }
+    .login-box input { width: 100%; margin: 5px 0; }
+    .boton { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 0 17px; border: 1px solid var(--forest); border-radius: 12px; background: var(--forest); color: white; font-size: 13px; font-weight: 620; letter-spacing: -.08px; transition: background .16s, transform .16s, box-shadow .16s; }
+    .boton:hover { transform: translateY(-1px); background: var(--forest-dark); box-shadow: 0 5px 13px rgba(23, 76, 67, .14); }
+    .boton-secundario { border-color: #dfe6e1; background: #fff; color: var(--ink); }
+    .boton-secundario:hover { background: #f4f7f5; box-shadow: none; }
+    .boton-peligro { border-color: #f0dad6; background: #fff6f4; color: var(--red); }
+    button:disabled { opacity: .55; cursor: wait; transform: none; box-shadow: none; }
+    .acciones > .boton { width: 100%; min-height: 44px; align-self: end; }
+    .login-box .boton, .marcacion-formulario > .boton { width: 100%; }
+    .tabla-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; background: white; font-size: 12px; }
+    th, td { padding: 13px 14px; border-bottom: 1px solid #edf0ee; text-align: left; white-space: nowrap; }
+    th { background: #f7f9f7; color: #69766c; font-size: 10px; font-weight: 650; letter-spacing: .055em; text-transform: uppercase; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fbfbf7; }
+    .estado-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 99px; background: #edf4ee; color: #46644c; font-size: 11px; font-weight: 650; }
+    .estado-pill::before { width: 6px; height: 6px; border-radius: 50%; background: currentColor; content: ""; }
+    .foto-miniatura { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; object-fit: cover; background: #eceee7; }
+    .badge-ok { color: #47704d; font-weight: 700; }
+    .badge-fail, .estado-error { color: var(--red) !important; font-weight: 650; }
+    .badge-observado { color: var(--amber); font-weight: 700; }
+    .estado-ok { color: #47704d !important; }
+    .estado-linea { min-height: 20px; margin: 10px 0 0; color: var(--muted); font-size: 12px; }
+    .marcacion-destacada { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(250px, .9fr); overflow: hidden; padding: 0; }
+    .marcacion-intro { padding: clamp(24px, 3vw, 40px); background: linear-gradient(145deg, #1c584b, #133d36); color: white; }
+    .marcacion-intro .eyebrow { color: #d4e183; }
+    .marcacion-intro h2 { max-width: 450px; margin: 20px 0 12px; font-size: clamp(26px, 3vw, 36px); }
+    .marcacion-intro p { max-width: 440px; margin-bottom: 0; color: #d1d9ce; line-height: 1.6; }
+    .marcacion-formulario { padding: clamp(20px, 3vw, 36px); }
+    .avisos { padding: 12px 14px; border-radius: 10px; background: #f4f3e9; color: #6d6a55; font-size: 12px; line-height: 1.5; }
+    .form-fila { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pie { margin-top: 28px; color: #899187; font-size: 11px; }
+    @media (max-width: 1100px) { .workspace { grid-template-columns: 1fr; gap: 18px; } .rail { position: static; display: flex; overflow-x: auto; } .rail-etiqueta { display: none; } .rail a { flex: 0 0 auto; } }
+    @media (max-width: 620px) {
+        body { background: var(--paper); }
+        .contenedor { padding: 14px 14px calc(92px + env(safe-area-inset-bottom)); }
+        .masthead { align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 15px; }
+        .marca-simbolo { width: 38px; height: 38px; border-radius: 13px; }
+        .marca-subtitulo { font-size: 9px; }
+        .encabezado-sesion { gap: 9px; font-size: 11px; }
+        .avatar { width: 34px; height: 34px; }
+        .contenedor-titulos { padding: 28px 2px 20px; }
+        h1 { font-size: clamp(34px, 9vw, 42px); letter-spacing: -1.6px; }
+        h2 { font-size: 22px; }
+        .workspace { gap: 14px; }
+        .rail { position: fixed; z-index: 10; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); left: 12px; display: flex; min-height: 64px; align-items: center; justify-content: flex-start; gap: 4px; overflow-x: auto; padding: 7px; border-color: rgba(220, 228, 222, .85); border-radius: 19px; background: rgba(255, 255, 255, .88); box-shadow: 0 10px 32px rgba(25, 43, 36, .13); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); }
+        .rail a { min-height: 47px; flex: 1 0 auto; justify-content: center; gap: 6px; margin: 0; padding: 9px 12px; font-size: 11px; }
+        .rail-icono { width: auto; font-size: 14px; }
+        .contenido { gap: 14px; }
+        .estadisticas { gap: 9px; }
+        .indicador { min-height: 104px; padding: 14px; border-radius: 16px; }
+        .indicador-valor { margin: 8px 0 4px; font-size: 27px; }
+        .indicador-nota { font-size: 10px; line-height: 1.4; }
+        .marcacion-destacada { grid-template-columns: 1fr; }
+        .marcacion-intro { padding: 24px; }
+        .marcacion-intro h2 { margin-top: 14px; }
+        .marcacion-formulario { padding: 20px; }
+        .form-fila { grid-template-columns: 1fr; gap: 0; }
+        .acciones { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+        .horario-semanal { padding: 15px; }
+        .horario-grid { grid-template-columns: 1fr; }
+        .horario-campos { grid-template-columns: 1fr 1fr; }
+        .horario-campo:last-child { grid-column: 1 / -1; }
+        .tarjeta { padding: 19px; border-radius: 18px; }
+        .tarjeta-cabecera { flex-wrap: wrap; }
+        .tarjeta-cabecera > .estado-pill { margin-top: 2px; }
+        .boton { min-height: 46px; }
+        .pie { padding-bottom: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+<div class="contenedor">
+    <header class="masthead">
+        <div class="marca">
+            <img class="marca-logo" src="/panel/matl-favicon.svg" alt="MATL">
+            <div>
+                <div class="marca-nombre">MATL Security</div>
+                <div class="marca-subtitulo">Operaciones · asistencia</div>
+            </div>
+        </div>
+        <div class="encabezado-sesion" id="usuario-encabezado" hidden>
+            <span class="avatar" id="avatar-usuario">M</span>
+            <div>
+                <strong id="nombre-encabezado"></strong>
+                <div class="microcopy" id="rol-encabezado"></div>
+            </div>
+            <button class="boton boton-secundario" type="button" onclick="document.getElementById('dialogo-password').showModal()">Cambiar contraseña</button>
+            <button class="boton boton-secundario" type="button" onclick="cerrarSesion()">Salir</button>
+        </div>
+    </header>
+
+    <dialog id="dialogo-password" aria-labelledby="titulo-cambiar-password">
+        <form onsubmit="cambiarContrasena(event)">
+            <h2 id="titulo-cambiar-password">Cambiar contraseña</h2>
+            <div class="campo">
+                <label for="contrasena-actual">Contraseña actual</label>
+                <input id="contrasena-actual" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="campo">
+                <label for="contrasena-nueva">Nueva contraseña</label>
+                <input id="contrasena-nueva" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+            </div>
+            <div class="campo">
+                <label for="contrasena-confirmar">Repite la nueva contraseña</label>
+                <input id="contrasena-confirmar" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+            </div>
+            <p id="estado-password" class="estado-linea" role="status" aria-live="polite"></p>
+            <div class="acciones">
+                <button class="boton boton-secundario" type="button" onclick="document.getElementById('dialogo-password').close()">Cancelar</button>
+                <button class="boton" type="submit">Guardar contraseña</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog id="dialogo-privacidad" aria-labelledby="titulo-privacidad">
+        <form onsubmit="aceptarPrivacidad(event)">
+            <h2 id="titulo-privacidad">Uso de ubicación y fotografía</h2>
+            <p>MATL utilizará tu ubicación y fotografía para registrar asistencia, validar la sede y conservar la evidencia operativa. Los datos se usarán únicamente para control de jornada y revisión administrativa.</p>
+            <p>La validación facial y la predicción de tardanza son experimentales. Puedes solicitar revisar o corregir tus datos conforme a la política interna de privacidad.</p>
+            <label class="horario-selector">
+                <input id="acepto-privacidad" type="checkbox" required>
+                He leído y acepto el uso indicado.
+            </label>
+            <p id="estado-privacidad" class="estado-linea" role="status" aria-live="polite"></p>
+            <button class="boton" type="submit">Aceptar y continuar</button>
+        </form>
+    </dialog>
+
+    <p id="estado-sesion" class="estado-linea" role="status" aria-live="polite">MATL · Control de jornada</p>
+    <div class="tarjeta login-box" id="tarjeta-login">
+        <div class="eyebrow">MATL · Control de jornada</div>
+        <h1>Tu jornada,<br>en orden.</h1>
+        <p class="descripcion">Acceso seguro para el equipo y operaciones.</p>
+        <form id="form-login" onsubmit="iniciarSesion(event)">
+            <div class="campo">
+                <label for="correo">Correo de trabajo</label>
+                <input type="email" id="correo" placeholder="nombre@empresa.com" autocomplete="username" required>
+            </div>
+            <div class="campo">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" placeholder="Tu contraseña" autocomplete="current-password" required>
+            </div>
+            <button class="boton" type="submit">Ingresar a mi espacio</button>
+        </form>
+    </div>
+
+    <div id="espacio-trabajo" hidden>
+    <div class="contenedor-titulos">
+        <div class="eyebrow" id="saludo-etiqueta">MATL · Hoy</div>
+        <h1 id="titulo-vista">Buen día.</h1>
+        <p class="descripcion" id="descripcion-vista">Tu asistencia, clara y al día.</p>
+    </div>
+    <div class="workspace">
+        <nav class="rail" aria-label="Secciones del panel">
+            <div class="rail-etiqueta">Espacio de trabajo</div>
+            <a href="#resumen" data-nav="resumen"><span class="rail-icono">⌂</span>Resumen</a>
+            <a href="#marcacion" data-nav="marcacion"><span class="rail-icono">◷</span>Mi marcación</a>
+            <a href="#asistencia" data-nav="asistencia"><span class="rail-icono">▤</span>Asistencia</a>
+            <a href="#equipo" data-nav="equipo" data-admin-only><span class="rail-icono">♧</span>Equipo</a>
+            <a href="#sedes" data-nav="sedes" data-admin-only><span class="rail-icono">⌖</span>Sedes</a>
+            <a href="#alertas" data-nav="alertas" data-admin-only><span class="rail-icono">◉</span>Alertas</a>
+        </nav>
+        <main class="contenido">
+    <section class="estadisticas" id="resumen">
+        <article class="indicador acento" id="indicador-primario">
+            <span class="indicador-label">Horas de hoy</span>
+            <strong class="indicador-valor" id="kpi-horas">0.00</strong>
+            <span class="indicador-nota">calculadas desde entrada y salida</span>
+        </article>
+        <article class="indicador">
+            <span class="indicador-label" id="label-marcaciones">Marcaciones de hoy</span>
+            <strong class="indicador-valor" id="kpi-marcaciones">0</strong>
+            <span class="indicador-nota" id="nota-marcaciones">entradas y salidas registradas</span>
+        </article>
+        <article class="indicador" data-admin-only>
+            <span class="indicador-label">Equipo activo</span>
+            <strong class="indicador-valor" id="kpi-trabajadores">0</strong>
+            <span class="indicador-nota">personas habilitadas</span>
+        </article>
+        <article class="indicador" data-admin-only>
+            <span class="indicador-label">Por revisar</span>
+            <strong class="indicador-valor" id="kpi-observaciones">0</strong>
+            <span class="indicador-nota">marcaciones con algún dato observado</span>
+        </article>
+        <article class="indicador" id="indicador-identidad" data-worker-only>
+            <span class="indicador-label">Última verificación</span>
+            <strong class="indicador-valor" id="kpi-identidad">—</strong>
+            <span class="indicador-nota">resultado de tu marcación reciente</span>
+        </article>
+    </section>
+
+    <div class="marcacion-destacada tarjeta" id="panel-marcacion" data-worker-only hidden>
+            <div class="marcacion-intro">
+                <div class="eyebrow">Registro presencial</div>
+                <h2>Marca el inicio de tu jornada.</h2>
+                <p>Confirma tu ubicación y tu identidad al registrar entrada o salida. Si un dato requiere revisión, quedará señalado para el equipo.</p>
+            </div>
+            <div class="marcacion-formulario">
+                <div id="horario-personal" class="tarjeta-ayuda" aria-live="polite"></div>
+                <form id="form-marcacion" onsubmit="marcarAsistencia(event)">
+                    <div class="campo">
+                        <label for="tipo-marcacion">Voy a registrar</label>
+                        <select id="tipo-marcacion" required>
+                            <option value="entrada">Entrada</option>
+                            <option value="salida">Salida</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="foto-marcacion">Foto para validar identidad</label>
+                        <input type="file" id="foto-marcacion" accept="image/*" capture="user" required>
+                    </div>
+                    <p class="avisos">La ubicación precisa solo funciona al abrir este panel desde localhost o una conexión HTTPS y permitir GPS al navegador.</p>
+                    <button class="boton" type="submit" id="boton-marcacion">Obtener GPS y registrar</button>
+                </form>
+                <p id="estado-marcacion" class="estado-linea" role="status" aria-live="polite"></p>
+        </div>
+    </div>
+
+    <div class="tarjeta" id="panel-administracion" data-admin-only hidden>
+        <div id="equipo"></div>
+        <div class="tarjeta-cabecera">
+            <div><div class="eyebrow">Personas</div><h2>El equipo</h2><p class="tarjeta-ayuda">Crea cuentas, guarda la foto de referencia y habilita o pausa el acceso.</p></div>
+        </div>
+        <div class="campo">
+            <h3>Registrar trabajador</h3>
+            <form id="form-trabajador" onsubmit="crearTrabajador(event)">
+                <div class="acciones">
+                    <div class="campo"><label for="nuevo-nombre">Nombre completo</label><input id="nuevo-nombre" name="nombre_completo" placeholder="Nombre y apellidos" required></div>
+                    <div class="campo"><label for="nuevo-dni">Documento</label><input id="nuevo-dni" name="dni" placeholder="DNI" required></div>
+                    <div class="campo"><label for="nuevo-correo">Correo</label><input id="nuevo-correo" name="correo" type="email" placeholder="nombre@empresa.com" required></div>
+                    <div class="campo"><label for="nuevo-cargo">Cargo</label><input id="nuevo-cargo" name="cargo" placeholder="Técnico"></div>
+                    <div class="campo"><label for="nuevo-rol">Tipo de cuenta</label><select id="nuevo-rol" name="rol"><option value="trabajador">Trabajador</option><option value="admin">Administrador</option></select></div>
+                    <div class="campo"><label for="nuevo-password">Contraseña temporal</label><input id="nuevo-password" name="password" type="password" placeholder="8 caracteres mínimo" minlength="8" required></div>
+                    <div class="campo"><label for="nueva-foto">Foto de referencia</label><input id="nueva-foto" name="foto" type="file" accept="image/*" required></div>
+                    <div class="campo ubicaciones-asignacion">
+                        <h4>Sedes u obras autorizadas</h4>
+                        <p class="tarjeta-ayuda">El trabajador solo validará su ubicación en las sedes seleccionadas.</p>
+                        <div id="ubicaciones-nuevo"></div>
+                    </div>
+                    <div class="campo horario-semanal">
+                        <h4>Horario semanal</h4>
+                        <p class="tarjeta-ayuda">Fuera del turno podrá marcar, pero quedará observado. Lunes a viernes empieza con 08:00–17:00.</p>
+                        <div id="horario-nuevo" data-horario-editor></div>
+                    </div>
+                    <button class="boton" type="submit">Crear perfil</button>
+                </div>
+            </form>
+            <form id="form-editar-trabajador" class="tarjeta" hidden onsubmit="actualizarPerfilTrabajador(event)">
+                <div class="tarjeta-cabecera">
+                    <div><div class="eyebrow">Perfil seleccionado</div><h3>Editar trabajador</h3><p class="tarjeta-ayuda">Actualiza sus datos y, si hace falta, reemplaza su foto o restablece su contraseña.</p></div>
+                    <button class="boton boton-secundario" type="button" onclick="cancelarEdicionTrabajador()">Cancelar</button>
+                </div>
+                <input id="editar-id" name="id" type="hidden">
+                <div class="acciones">
+                    <div class="campo"><label for="editar-nombre">Nombre completo</label><input id="editar-nombre" name="nombre_completo" maxlength="150" required></div>
+                    <div class="campo"><label for="editar-dni">Documento</label><input id="editar-dni" name="dni" maxlength="30" required></div>
+                    <div class="campo"><label for="editar-correo">Correo</label><input id="editar-correo" name="correo" type="email" required></div>
+                    <div class="campo"><label for="editar-cargo">Cargo</label><input id="editar-cargo" name="cargo" maxlength="100"></div>
+                    <div class="campo"><label for="editar-rol">Tipo de cuenta</label><select id="editar-rol" name="rol"><option value="trabajador">Trabajador</option><option value="admin">Administrador</option></select></div>
+                    <div class="campo"><label for="editar-activo">Acceso</label><select id="editar-activo" name="activo"><option value="true">Activo</option><option value="false">Inactivo</option></select></div>
+                    <div class="campo"><label for="editar-password">Nueva contraseña (opcional)</label><input id="editar-password" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="Dejar vacía para conservarla"></div>
+                    <div class="campo"><label for="editar-foto">Nueva foto de referencia (opcional)</label><input id="editar-foto" name="foto" type="file" accept="image/*"></div>
+                    <div class="campo ubicaciones-asignacion">
+                        <h4>Sedes u obras autorizadas</h4>
+                        <p class="tarjeta-ayuda">Solo las sedes seleccionadas contarán como ubicación válida al marcar.</p>
+                        <div id="ubicaciones-editar"></div>
+                    </div>
+                    <div class="campo horario-semanal">
+                        <h4>Horario semanal</h4>
+                        <p class="tarjeta-ayuda">Configura días, entrada, salida y tolerancia. El turno puede cruzar medianoche.</p>
+                        <div id="horario-editar" data-horario-editor></div>
+                    </div>
+                    <button class="boton" type="submit">Guardar cambios</button>
+                </div>
+            </form>
+            <p id="estado-trabajador" class="estado-linea" role="status" aria-live="polite"></p>
+            <div class="tabla-scroll">
+                <table id="tabla-trabajadores">
+                    <thead><tr><th>Trabajador</th><th>Documento</th><th>Correo</th><th>Cargo</th><th>Perfil</th><th>Sedes asignadas</th><th>Horario</th><th>Foto</th><th>Estado</th><th>Acción</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="campo">
+            <div id="sedes"></div>
+            <h3>Sedes y puntos de trabajo</h3>
+            <form id="form-ubicacion" onsubmit="crearUbicacion(event)">
+                <div class="acciones">
+                    <div class="campo"><label for="ubicacion-nombre">Nombre de la sede</label><input id="ubicacion-nombre" name="nombre" placeholder="Almacén central" required></div>
+                    <div class="campo"><label for="ubicacion-latitud">Latitud</label><input id="ubicacion-latitud" name="latitud" type="number" min="-90" max="90" step="any" placeholder="-12.0464" required></div>
+                    <div class="campo"><label for="ubicacion-longitud">Longitud</label><input id="ubicacion-longitud" name="longitud" type="number" min="-180" max="180" step="any" placeholder="-77.0428" required></div>
+                    <div class="campo"><label for="ubicacion-radio">Radio permitido</label><input id="ubicacion-radio" name="radio_metros" type="number" min="1" step="any" value="100" required></div>
+                    <button class="boton boton-secundario" type="button" onclick="usarUbicacionActual()">Usar ubicación GPS</button>
+                    <button class="boton" type="submit">Guardar sede</button>
+                </div>
+            </form>
+            <p id="estado-ubicacion" role="status" aria-live="polite"></p>
+            <div class="tabla-scroll">
+                <table id="tabla-ubicaciones">
+                    <thead><tr><th>Nombre</th><th>Coordenadas</th><th>Radio</th><th>Acción</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="tarjeta" id="asistencia">
+        <div class="tarjeta-cabecera">
+            <div><div class="eyebrow">Registro de horas</div><h2>Horas trabajadas</h2><p class="tarjeta-ayuda">Revisa horarios por persona y por periodo.</p></div>
+            <span class="estado-pill">Periodo consultado</span>
+        </div>
+        <div class="acciones">
+            <div class="campo" data-admin-only>
+            <label for="id-trabajador">Trabajador</label>
+            <select id="id-trabajador" required></select>
+            </div>
+            <div class="campo">
+            <label for="desde-reporte">Desde</label>
+            <input type="date" id="desde-reporte">
+            </div>
+            <div class="campo">
+            <label for="hasta-reporte">Hasta</label>
+            <input type="date" id="hasta-reporte">
+            </div>
+            <button class="boton" onclick="cargarReporteHoras()">Consultar</button>
+            <button class="boton boton-secundario" onclick="exportarReporteHoras()">Descargar Excel</button>
+        </div>
+        <div class="tabla-scroll">
+        <table id="tabla-horas">
+            <thead>
+                <tr><th>Fecha</th><th>Entrada</th><th>Salida</th><th>Horas</th><th>Estado de horario</th><th>Minutos de tardanza</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        </div>
+        <p id="total-horas" class="estado-linea"></p>
+    </div>
+
+    <div class="tarjeta" id="panel-alertas" data-admin-only hidden>
+        <div id="alertas"></div>
+        <div class="tarjeta-cabecera"><div><div class="eyebrow">Revisión del día</div><h2>Alertas de tardanza</h2><p class="tarjeta-ayuda">Prototipo – datos sintéticos. Marcaciones para revisar; no usar la probabilidad para decisiones laborales.</p></div></div>
+        <div class="acciones">
+            <div class="campo"><label for="umbral">Probabilidad desde</label><input type="number" id="umbral" value="0.2" min="0" max="1" step="0.05"></div>
+            <button class="boton boton-secundario" onclick="cargarAlertas()">Actualizar alertas</button>
+        </div>
+        <p id="estado-alertas" class="estado-linea" role="status" aria-live="polite"></p>
+        <div class="tabla-scroll">
+            <table id="tabla-alertas">
+                <thead>
+                    <tr><th>Trabajador</th><th>Fecha/Hora</th><th>Prob. Tardanza</th><th>Ubicación válida</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="tarjeta" id="historial">
+        <div class="tarjeta-cabecera"><div><div class="eyebrow">Detalle</div><h2>Historial de marcaciones</h2><p class="tarjeta-ayuda">Entrada y salida, ubicación y resultado de identidad.</p></div></div>
+        <div class="acciones">
+            <div class="campo" data-admin-only>
+            <label for="id-historial">Trabajador</label>
+            <select id="id-historial" required></select>
+            </div>
+            <div class="campo">
+            <label for="desde-historial">Desde</label>
+            <input type="date" id="desde-historial">
+            </div>
+            <div class="campo">
+            <label for="hasta-historial">Hasta</label>
+            <input type="date" id="hasta-historial">
+            </div>
+            <button class="boton boton-secundario" onclick="cargarHistorial()">Consultar</button>
+        </div>
+        <div class="tabla-scroll">
+            <table id="tabla-historial">
+                <thead><tr><th>Fecha y hora</th><th>Tipo</th><th>Horario asignado</th><th>Estado horario</th><th>Distancia</th><th>Geocerca</th><th>Identidad</th><th>Riesgo experimental</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <p id="estado-historial" role="status" aria-live="polite"></p>
+    </div>
+        </main>
+    </div>
+    <footer class="pie">MATL Security & Network · Control interno de asistencia</footer>
+    </div>
+</div>
+
+<script>
+    const API_URL = window.location.protocol === "file:"
+        ? "http://127.0.0.1:8000"
+        : window.location.origin;
+    const RUTA_ACTUAL = window.location.pathname;
+    let token = "";
+    let trabajadorActual = null;
+    let trabajadorEditando = null;
+    let listaUbicaciones = [];
+    let ubicacionesCargadas = false;
+    const DIAS_SEMANA = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+    const ETIQUETAS_HORARIO = {
+        puntual: "A tiempo",
+        tardanza: "Tardanza",
+        anticipada: "Entrada anticipada",
+        salida_anticipada: "Salida anticipada",
+        fuera_horario: "Fuera de horario",
+        sin_horario: "Sin horario asignado",
+    };
+
+    document.addEventListener("DOMContentLoaded", async () => {
+        renderizarEditorHorario("horario-nuevo");
+        renderizarEditorUbicaciones("ubicaciones-nuevo");
+        if (window.location.protocol === "file:") {
+            mostrarEstado(
+                "estado-sesion",
+                "No abras el archivo directamente. Inicia el servidor y entra a http://127.0.0.1:8000/panel.",
+                true,
+            );
+        }
+        token = sessionStorage.getItem("token_asistencia") || "";
+        if (token && window.location.protocol !== "file:") {
+            try {
+                await cargarPerfilAutenticado();
+            } catch (error) {
+                sessionStorage.removeItem("token_asistencia");
+                token = "";
+                document.getElementById("tarjeta-login").hidden = false;
+                document.getElementById("espacio-trabajo").hidden = true;
+                document.getElementById("usuario-encabezado").hidden = true;
+                mostrarEstado("estado-sesion", error.message, true);
+            }
+        }
+    });
+
+    function encabezadosAutenticados() {
+        return { "Authorization": `Bearer ${token}` };
+    }
+
+    function mostrarEstado(elementoId, mensaje, esError = false) {
+        const elemento = document.getElementById(elementoId);
+        elemento.textContent = mensaje;
+        elemento.classList.toggle("estado-error", esError);
+        elemento.classList.toggle("estado-ok", !esError);
+    }
+
+    async function iniciarSesion(evento) {
+        evento.preventDefault();
+        if (window.location.protocol === "file:") {
+            mostrarEstado(
+                "estado-sesion",
+                "Estás viendo el archivo local. Abre http://127.0.0.1:8000/panel para iniciar sesión.",
+                true,
+            );
+            return;
+        }
+        const correo = document.getElementById("correo").value;
+        const password = document.getElementById("password").value;
+
+        try {
+            const respuesta = await fetch(`${API_URL}/auth/login`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ correo, password }),
+            });
+            if (!respuesta.ok) {
+                throw new Error("Correo o contraseña incorrectos");
+            }
+
+            const datos = await respuesta.json();
+            token = datos.access_token;
+            sessionStorage.setItem("token_asistencia", token);
+            await cargarPerfilAutenticado();
+        } catch (error) {
+            token = "";
+            sessionStorage.removeItem("token_asistencia");
+            trabajadorActual = null;
+            mostrarEstado(
+                "estado-sesion",
+                error.message === "Failed to fetch"
+                    ? "No se pudo conectar con la API. Abre el panel desde http://127.0.0.1:8000/panel y verifica que el servidor esté iniciado."
+                    : `No se pudo iniciar sesión: ${error.message}`,
+                true,
+            );
+        }
+    }
+
+    async function cargarPerfilAutenticado() {
+        const respuestaPerfil = await fetch(`${API_URL}/auth/me`, {
+            headers: encabezadosAutenticados(),
+        });
+        if (!respuestaPerfil.ok) {
+            throw new Error("La sesión venció o no se pudo cargar el perfil. Inicia sesión nuevamente.");
+        }
+        trabajadorActual = await respuestaPerfil.json();
+        const esAdmin = trabajadorActual.rol === "admin";
+        const destino = esAdmin ? "/panel/admin" : "/panel/trabajador";
+        if (RUTA_ACTUAL === "/panel" || RUTA_ACTUAL === "/panel/") {
+            window.location.replace(destino);
+            return;
+        }
+        if ((RUTA_ACTUAL === "/panel/admin") !== esAdmin) {
+            window.location.replace(destino);
+            return;
+        }
+
+        document.getElementById("tarjeta-login").hidden = true;
+        document.getElementById("espacio-trabajo").hidden = false;
+        document.getElementById("usuario-encabezado").hidden = false;
+        document.getElementById("nombre-encabezado").textContent =
+            trabajadorActual.nombre_completo;
+        document.getElementById("rol-encabezado").textContent =
+            esAdmin ? "Administración" : trabajadorActual.cargo || "Personal";
+        document.getElementById("avatar-usuario").textContent =
+            trabajadorActual.nombre_completo.trim().charAt(0).toUpperCase();
+        document.getElementById("horario-personal").textContent =
+            `${formatearHorarios(trabajadorActual.horarios || [])} · Sedes autorizadas: ${formatearUbicaciones(trabajadorActual.ubicaciones || [])}`;
+        document.getElementById("saludo-etiqueta").textContent =
+            esAdmin ? "MATL · Operaciones" : "MATL · Mi espacio";
+        document.getElementById("titulo-vista").textContent =
+            esAdmin ? "El equipo, al día." : "Buen día.";
+        document.getElementById("descripcion-vista").textContent = esAdmin
+            ? "Asistencia, horarios y personas en un solo lugar."
+            : "Tu asistencia, clara y al día.";
+        if (!esAdmin && !trabajadorActual.tiene_foto_referencia) {
+            document.getElementById("boton-marcacion").disabled = true;
+            mostrarEstado(
+                "estado-marcacion",
+                "Tu perfil no tiene foto de referencia. Solicita al administrador que la registre.",
+                true,
+            );
+        } else {
+            document.getElementById("boton-marcacion").disabled = false;
+        }
+
+        for (const elemento of document.querySelectorAll("[data-admin-only]")) {
+            elemento.hidden = !esAdmin;
+        }
+        for (const elemento of document.querySelectorAll("[data-worker-only]")) {
+            elemento.hidden = esAdmin;
+        }
+        await verificarConsentimiento();
+        document.getElementById("panel-administracion").hidden = !esAdmin;
+        document.getElementById("panel-alertas").hidden = !esAdmin;
+        llenarSelectTrabajadores([trabajadorActual]);
+        document.getElementById("id-trabajador").disabled = !esAdmin;
+        document.getElementById("id-historial").disabled = !esAdmin;
+
+        const tareas = [cargarResumen()];
+        if (esAdmin) {
+            tareas.push(cargarTrabajadores(), cargarUbicaciones(), cargarAlertas());
+        } else {
+            tareas.push(cargarHistorial());
+        }
+        const resultados = await Promise.allSettled(tareas);
+        const fallos = resultados.filter((resultado) => resultado.status === "rejected");
+        mostrarEstado(
+            "estado-sesion",
+            fallos.length
+                ? `Sesión iniciada; ${fallos.length} sección(es) no se pudieron actualizar.`
+                : "Conectado",
+            fallos.length > 0,
+        );
+        actualizarNavegacion();
+    }
+
+    function actualizarNavegacion() {
+        const enlaces = document.querySelectorAll("[data-nav]");
+        for (const enlace of enlaces) {
+            enlace.classList.toggle(
+                "activo",
+                enlace.getAttribute("href") === window.location.hash,
+            );
+        }
+    }
+
+    function renderizarEditorHorario(contenedorId, horarios = null) {
+        const contenedor = document.getElementById(contenedorId);
+        const asignados = horarios === null
+            ? DIAS_SEMANA.slice(0, 5).map((_, dia_semana) => ({
+                dia_semana, hora_entrada: "08:00", hora_salida: "17:00", tolerancia_minutos: 5,
+            }))
+            : horarios;
+        const porDia = new Map(asignados.map((horario) => [horario.dia_semana, horario]));
+        const cuadrilla = document.createElement("div");
+        cuadrilla.className = "horario-grid";
+        DIAS_SEMANA.forEach((dia, dia_semana) => {
+            const horario = porDia.get(dia_semana);
+            const fila = document.createElement("div");
+            fila.className = `horario-dia${horario ? " horario-dia-activo" : ""}`;
+            fila.dataset.dia = String(dia_semana);
+            const cabecera = document.createElement("div");
+            cabecera.className = "horario-dia-cabecera";
+            const nombreDia = document.createElement("span");
+            nombreDia.className = "horario-dia-nombre";
+            nombreDia.textContent = dia;
+            const toggle = document.createElement("label");
+            toggle.className = "horario-selector";
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = Boolean(horario);
+            checkbox.setAttribute("aria-label", `Asignar horario ${dia}`);
+            const textoDia = document.createElement("span");
+            textoDia.textContent = horario ? "Laborable" : "No laborable";
+            toggle.append(checkbox, textoDia);
+            cabecera.append(nombreDia, toggle);
+            fila.append(cabecera);
+            const camposHorario = document.createElement("div");
+            camposHorario.className = "horario-campos";
+            for (const [propiedad, etiqueta, tipo] of [
+                ["hora_entrada", "Entrada", "time"],
+                ["hora_salida", "Salida", "time"],
+                ["tolerancia_minutos", "Tolerancia", "number"],
+            ]) {
+                const grupo = document.createElement("div");
+                grupo.className = "horario-campo";
+                const label = document.createElement("label");
+                label.textContent = propiedad === "tolerancia_minutos"
+                    ? "Tolerancia (min)"
+                    : etiqueta;
+                const campo = document.createElement("input");
+                campo.type = tipo;
+                campo.dataset.campo = propiedad;
+                campo.setAttribute("aria-label", `${etiqueta} ${dia}`);
+                if (propiedad === "tolerancia_minutos") {
+                    campo.min = "0";
+                    campo.max = "180";
+                    campo.step = "1";
+                    campo.value = String(horario?.[propiedad] ?? 5);
+                } else {
+                    campo.value = horario?.[propiedad] ?? (propiedad === "hora_entrada" ? "08:00" : "17:00");
+                }
+                grupo.append(label, campo);
+                camposHorario.append(grupo);
+            }
+            fila.append(camposHorario);
+            checkbox.addEventListener("change", () => {
+                fila.classList.toggle("horario-dia-activo", checkbox.checked);
+                textoDia.textContent = checkbox.checked ? "Laborable" : "No laborable";
+            });
+            cuadrilla.append(fila);
+        });
+        contenedor.replaceChildren(cuadrilla);
+    }
+
+    function leerHorarioEditor(contenedorId) {
+        return [...document.querySelectorAll(`#${contenedorId} .horario-dia`)]
+            .filter((fila) => fila.querySelector('input[type="checkbox"]').checked)
+            .map((fila) => {
+                const horario = { dia_semana: Number(fila.dataset.dia) };
+                fila.querySelectorAll("[data-campo]").forEach((campo) => {
+                    const valor = campo.value.trim();
+                    horario[campo.dataset.campo] = campo.dataset.campo === "tolerancia_minutos"
+                        ? (valor === "" ? Number.NaN : Number(valor))
+                        : valor;
+                });
+                return horario;
+            });
+    }
+
+    function validarHorario(horarios) {
+        for (const horario of horarios) {
+            const dia = DIAS_SEMANA[horario.dia_semana];
+            if (!horario.hora_entrada || !horario.hora_salida ||
+                horario.hora_entrada === horario.hora_salida) {
+                return `Revisa entrada y salida de ${dia}; deben ser horas distintas.`;
+            }
+            if (!Number.isInteger(horario.tolerancia_minutos) ||
+                horario.tolerancia_minutos < 0 || horario.tolerancia_minutos > 180) {
+                return `La tolerancia de ${dia} debe estar entre 0 y 180 minutos.`;
+            }
+        }
+        return "";
+    }
+
+    function formatearHorarios(horarios) {
+        if (!horarios.length) return "Aún no tienes un horario asignado.";
+        return `Tu horario semanal: ${horarios.map((horario) =>
+            `${DIAS_SEMANA[horario.dia_semana]} ${horario.hora_entrada}–${horario.hora_salida}`
+        ).join(" · ")}`;
+    }
+
+    function renderizarEditorUbicaciones(contenedorId, asignadas = []) {
+        const contenedor = document.getElementById(contenedorId);
+        const idsAsignados = new Set(asignadas.map((ubicacion) =>
+            Number(typeof ubicacion === "object" ? ubicacion.id : ubicacion)
+        ));
+        if (!listaUbicaciones.length) {
+            const mensaje = document.createElement("p");
+            mensaje.className = "tarjeta-ayuda";
+            mensaje.textContent = ubicacionesCargadas
+                ? "No hay sedes registradas. Crea una sede antes de asignarla."
+                : "Cargando sedes disponibles…";
+            contenedor.replaceChildren(mensaje);
+            return;
+        }
+
+        const lista = document.createElement("div");
+        lista.className = "ubicaciones-lista";
+        for (const ubicacion of listaUbicaciones) {
+            const etiqueta = document.createElement("label");
+            etiqueta.className = "ubicacion-opcion";
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.value = String(ubicacion.id);
+            checkbox.checked = idsAsignados.has(ubicacion.id);
+            checkbox.setAttribute("aria-label", `Autorizar ${ubicacion.nombre}`);
+            const texto = document.createElement("span");
+            const nombre = document.createElement("strong");
+            nombre.textContent = ubicacion.nombre;
+            const detalle = document.createElement("small");
+            detalle.textContent = `Radio ${ubicacion.radio_metros} m`;
+            texto.append(nombre, detalle);
+            etiqueta.append(checkbox, texto);
+            lista.append(etiqueta);
+        }
+        contenedor.replaceChildren(lista);
+    }
+
+    function leerUbicacionesEditor(contenedorId) {
+        return [...document.querySelectorAll(`#${contenedorId} input[type="checkbox"]:checked`)]
+            .map((checkbox) => Number(checkbox.value));
+    }
+
+    function formatearUbicaciones(ubicaciones) {
+        return ubicaciones.length
+            ? ubicaciones.map((ubicacion) => ubicacion.nombre).join(" · ")
+            : "Sin sede asignada";
+    }
+
+    function etiquetaHorario(estado, minutos) {
+        const etiqueta = ETIQUETAS_HORARIO[estado] || "Sin horario asignado";
+        return estado === "tardanza" && minutos != null
+            ? `${etiqueta} (${minutos} min)`
+            : etiqueta;
+    }
+
+    function etiquetasHorarioReporte(estados) {
+        return (estados || "sin_horario")
+            .split(", ")
+            .map((estado) => ETIQUETAS_HORARIO[estado] || estado)
+            .join(" · ");
+    }
+
+    async function cargarResumen() {
+        const respuesta = await fetch(`${API_URL}/asistencia/resumen`, {
+            headers: encabezadosAutenticados(),
+        });
+        if (!respuesta.ok) throw new Error("No se pudo cargar el resumen de asistencia");
+        const resumen = await respuesta.json();
+        document.getElementById("kpi-horas").textContent =
+            Number(resumen.horas_trabajadas).toFixed(2);
+        document.getElementById("kpi-marcaciones").textContent = resumen.marcaciones;
+        document.getElementById("kpi-trabajadores").textContent =
+            resumen.trabajadores_activos ?? "—";
+        document.getElementById("kpi-observaciones").textContent =
+            resumen.marcaciones_por_revisar;
+        document.getElementById("nota-marcaciones").textContent =
+            `${resumen.entradas} entradas · ${resumen.salidas} salidas`;
+    }
+
+    function cerrarSesion() {
+        token = "";
+        sessionStorage.removeItem("token_asistencia");
+        trabajadorActual = null;
+        listaTrabajadores = [];
+        document.getElementById("tarjeta-login").hidden = false;
+        document.getElementById("espacio-trabajo").hidden = true;
+        document.getElementById("usuario-encabezado").hidden = true;
+        document.getElementById("panel-marcacion").hidden = true;
+        document.getElementById("panel-administracion").hidden = true;
+        document.getElementById("panel-alertas").hidden = true;
+        document.getElementById("id-trabajador-mostrado").textContent = "—";
+        document.querySelector("#tabla-horas tbody").replaceChildren();
+        document.querySelector("#tabla-alertas tbody").replaceChildren();
+        document.querySelector("#tabla-historial tbody").replaceChildren();
+        document.getElementById("total-horas").textContent = "";
+        document.getElementById("estado-marcacion").textContent = "";
+        document.getElementById("estado-historial").textContent = "";
+        llenarSelectTrabajadores([]);
+        mostrarEstado("estado-sesion", "Sesión cerrada");
+    }
+
+    async function cambiarContrasena(evento) {
+        evento.preventDefault();
+        const nueva = document.getElementById("contrasena-nueva").value;
+        if (nueva !== document.getElementById("contrasena-confirmar").value) {
+            mostrarEstado("estado-password", "Las contraseñas nuevas no coinciden.", true);
+            return;
+        }
+        try {
+            const respuesta = await fetch(`${API_URL}/auth/change-password`, {
+                method: "POST",
+                headers: { ...encabezadosAutenticados(), "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    contrasena_actual: document.getElementById("contrasena-actual").value,
+                    contrasena_nueva: nueva,
+                }),
+            });
+            const resultado = await respuesta.json();
+            if (!respuesta.ok) throw new Error(resultado.detail || "No se pudo cambiar la contraseña");
+            document.getElementById("dialogo-password").close();
+            evento.currentTarget.reset();
+            mostrarEstado("estado-sesion", "Contraseña actualizada correctamente");
+        } catch (error) {
+            mostrarEstado("estado-password", error.message, true);
+        }
+    }
+
+    async function verificarConsentimiento() {
+        try {
+            const respuesta = await fetch(`${API_URL}/auth/consentimiento`, {
+                headers: encabezadosAutenticados(),
+            });
+            if (!respuesta.ok) return;
+            const datos = await respuesta.json();
+            if (!datos.aceptado) {
+                document.getElementById("dialogo-privacidad").showModal();
+            }
+        } catch {
+            mostrarEstado("estado-sesion", "No se pudo comprobar el aviso de privacidad.", true);
+        }
+    }
+
+    async function aceptarPrivacidad(evento) {
+        evento.preventDefault();
+        try {
+            const respuesta = await fetch(`${API_URL}/auth/consentimiento`, {
+                method: "POST",
+                headers: { ...encabezadosAutenticados(), "Content-Type": "application/json" },
+                body: JSON.stringify({ aceptado: true, version: "1.0" }),
+            });
+            const datos = await respuesta.json();
+            if (!respuesta.ok) throw new Error(datos.detail || "No se pudo guardar el consentimiento");
+            document.getElementById("dialogo-privacidad").close();
+            mostrarEstado("estado-sesion", "Aviso de privacidad aceptado");
+        } catch (error) {
+            mostrarEstado("estado-privacidad", error.message, true);
+        }
+    }
+
+    function llenarSelectTrabajadores(trabajadores) {
+        for (const id of ["id-trabajador", "id-historial"]) {
+            const select = document.getElementById(id);
+            select.replaceChildren();
+            for (const trabajador of trabajadores) {
+                const opcion = document.createElement("option");
+                opcion.value = trabajador.id;
+                opcion.textContent = `${trabajador.nombre_completo} (ID ${trabajador.id})`;
+                select.append(opcion);
+            }
+        }
+    }
+
+    async function cargarTrabajadores() {
+        const respuesta = await fetch(`${API_URL}/trabajadores/`, {
+            headers: encabezadosAutenticados(),
+        });
+        const resultado = await respuesta.json();
+        if (!respuesta.ok) throw new Error(resultado.detail || "No se pudo cargar la lista de trabajadores");
+        const trabajadores = resultado;
+        llenarSelectTrabajadores(trabajadores);
+
+        const cuerpo = document.querySelector("#tabla-trabajadores tbody");
+        cuerpo.replaceChildren();
+        for (const trabajador of trabajadores) {
+            const fila = document.createElement("tr");
+            const valores = [
+                trabajador.nombre_completo,
+                trabajador.dni,
+                trabajador.correo,
+                trabajador.cargo || "—",
+                trabajador.rol === "admin" ? "Administrador" : "Trabajador",
+                formatearUbicaciones(trabajador.ubicaciones || []),
+                formatearHorarios(trabajador.horarios || []),
+                trabajador.activo ? "Activo" : "Inactivo",
+            ];
+            for (const valor of valores) {
+                const celda = document.createElement("td");
+                celda.textContent = valor;
+                fila.append(celda);
+            }
+            const celdaFoto = document.createElement("td");
+            if (trabajador.tiene_foto_referencia) {
+                const foto = document.createElement("img");
+                foto.className = "foto-miniatura";
+                foto.alt = `Foto de referencia de ${trabajador.nombre_completo}`;
+                cargarMiniatura(trabajador.id, foto);
+                celdaFoto.append(foto);
+            } else {
+                celdaFoto.textContent = "Pendiente";
+                celdaFoto.className = "badge-observado";
+            }
+            fila.insertBefore(celdaFoto, fila.cells[7]);
+            const celdaAccion = document.createElement("td");
+            const botonEditar = document.createElement("button");
+            botonEditar.type = "button";
+            botonEditar.className = "boton boton-secundario";
+            botonEditar.textContent = "Editar";
+            botonEditar.addEventListener("click", () => {
+                abrirEdicionTrabajador(trabajador).catch((error) =>
+                    mostrarEstado("estado-trabajador", error.message, true),
+                );
+            });
+            celdaAccion.append(botonEditar);
+            const boton = document.createElement("button");
+            boton.type = "button";
+            boton.className = "boton boton-secundario";
+            boton.textContent = trabajador.activo ? "Pausar" : "Reactivar";
+            boton.disabled = trabajador.id === trabajadorActual.id;
+            boton.addEventListener("click", () => {
+                cambiarEstadoTrabajador(trabajador).catch((error) =>
+                    mostrarEstado("estado-trabajador", error.message, true),
+                );
+            });
+            celdaAccion.append(boton);
+            fila.append(celdaAccion);
+            cuerpo.append(fila);
+        }
+    }
+
+    async function abrirEdicionTrabajador(trabajador) {
+        if (!ubicacionesCargadas) await cargarUbicaciones();
+        trabajadorEditando = trabajador;
+        const formulario = document.getElementById("form-editar-trabajador");
+        document.getElementById("editar-id").value = trabajador.id;
+        document.getElementById("editar-nombre").value = trabajador.nombre_completo;
+        document.getElementById("editar-dni").value = trabajador.dni;
+        document.getElementById("editar-correo").value = trabajador.correo;
+        document.getElementById("editar-cargo").value = trabajador.cargo || "";
+        document.getElementById("editar-rol").value = trabajador.rol;
+        document.getElementById("editar-activo").value = String(trabajador.activo);
+        document.getElementById("editar-password").value = "";
+        document.getElementById("editar-foto").value = "";
+        renderizarEditorUbicaciones("ubicaciones-editar", trabajador.ubicaciones || []);
+        renderizarEditorHorario("horario-editar", trabajador.horarios || []);
+        formulario.hidden = false;
+        formulario.scrollIntoView({ behavior: "smooth", block: "center" });
+        document.getElementById("editar-nombre").focus({ preventScroll: true });
+    }
+
+    function cancelarEdicionTrabajador() {
+        const formulario = document.getElementById("form-editar-trabajador");
+        formulario.reset();
+        formulario.hidden = true;
+        trabajadorEditando = null;
+    }
+
+    async function actualizarPerfilTrabajador(evento) {
+        evento.preventDefault();
+        if (!ubicacionesCargadas) {
+            try {
+                await cargarUbicaciones();
+            } catch (error) {
+                mostrarEstado("estado-trabajador", error.message, true);
+                return;
+            }
+        }
+        const formulario = evento.currentTarget;
+        const id = document.getElementById("editar-id").value;
+        const datos = Object.fromEntries(new FormData(formulario));
+        const foto = datos.foto;
+        delete datos.id;
+        delete datos.foto;
+        datos.activo = datos.activo === "true";
+        if (datos.cargo.trim()) {
+            datos.cargo = datos.cargo.trim();
+        } else {
+            datos.cargo = null;
+        }
+        if (!datos.password) delete datos.password;
+        if (foto && foto.size > 5 * 1024 * 1024) {
+            mostrarEstado("estado-trabajador", "La foto no puede superar 5 MB.", true);
+            return;
+        }
+        const horarios = leerHorarioEditor("horario-editar");
+        const errorHorario = validarHorario(horarios);
+        if (errorHorario) {
+            mostrarEstado("estado-trabajador", errorHorario, true);
+            return;
+        }
+        const ubicacionIds = leerUbicacionesEditor("ubicaciones-editar");
+        if (datos.rol === "trabajador" && ubicacionIds.length === 0) {
+            mostrarEstado("estado-trabajador", "Asigna al menos una sede u obra para este trabajador.", true);
+            return;
+        }
+
+        let perfilGuardado = false;
+        try {
+            const respuesta = await fetch(`${API_URL}/trabajadores/${id}`, {
+                method: "PATCH",
+                headers: { ...encabezadosAutenticados(), "Content-Type": "application/json" },
+                body: JSON.stringify(datos),
+            });
+            const trabajador = await respuesta.json();
+            if (!respuesta.ok) {
+                throw new Error(trabajador.detail || "No se pudo actualizar el perfil");
+            }
+            perfilGuardado = true;
+            if (foto && foto.size > 0) {
+                const carga = new FormData();
+                carga.append("archivo", foto);
+                const respuestaFoto = await fetch(
+                    `${API_URL}/trabajadores/${id}/foto-referencia`,
+                    { method: "POST", headers: encabezadosAutenticados(), body: carga },
+                );
+                const resultadoFoto = await respuestaFoto.json();
+                if (!respuestaFoto.ok) {
+                    throw new Error(
+                        `Los datos se guardaron, pero la foto no se actualizó: ${resultadoFoto.detail || "error"}`,
+                    );
+                }
+            }
+            const respuestaHorario = await fetch(`${API_URL}/trabajadores/${id}/horarios`, {
+                method: "PUT",
+                headers: { ...encabezadosAutenticados(), "Content-Type": "application/json" },
+                body: JSON.stringify({ horarios }),
+            });
+            const resultadoHorario = await respuestaHorario.json();
+            if (!respuestaHorario.ok) {
+                throw new Error(resultadoHorario.detail || "No se pudo guardar el horario");
+            }
+            const respuestaUbicaciones = await fetch(`${API_URL}/trabajadores/${id}/ubicaciones`, {
+                method: "PUT",
+                headers: { ...encabezadosAutenticados(), "Content-Type": "application/json" },
+                body: JSON.stringify({ ubicacion_ids: ubicacionIds }),
+            });
+            const resultadoUbicaciones = await respuestaUbicaciones.json();
+            if (!respuestaUbicaciones.ok) {
+                throw new Error(resultadoUbicaciones.detail || "No se pudieron guardar las sedes asignadas");
+            }
+            if (trabajador.id === trabajadorActual.id) {
+                const respuestaActual = await fetch(`${API_URL}/auth/me`, {
+                    headers: encabezadosAutenticados(),
+                });
+                if (!respuestaActual.ok) throw new Error("No se pudo actualizar el perfil actual");
+                trabajadorActual = await respuestaActual.json();
+                document.getElementById("nombre-encabezado").textContent =
+                    trabajadorActual.nombre_completo;
+                document.getElementById("avatar-usuario").textContent =
+                    trabajadorActual.nombre_completo.trim().charAt(0).toUpperCase();
+            }
+            cancelarEdicionTrabajador();
+            await cargarTrabajadores();
+            mostrarEstado("estado-trabajador", `Perfil de ${trabajador.nombre_completo} actualizado`);
+        } catch (error) {
+            mostrarEstado(
+                "estado-trabajador",
+                perfilGuardado
+                    ? `El perfil se guardó, pero una actualización de foto, horario o sedes puede haber fallado: ${error.message}. Revisa y vuelve a guardar.`
+                    : error.message,
+                true,
+            );
+        }
+    }
+
+    async function cargarMiniatura(id, imagen) {
+        try {
+            const respuesta = await fetch(`${API_URL}/trabajadores/${id}/foto-referencia`, {
+                headers: encabezadosAutenticados(),
+            });
+            if (!respuesta.ok) return;
+            const url = URL.createObjectURL(await respuesta.blob());
+            imagen.src = url;
+            imagen.addEventListener("load", () => URL.revokeObjectURL(url), { once: true });
+        } catch {
+            imagen.alt = "No se pudo cargar la foto";
+        }
+    }
+
+    function usarUbicacionActual() {
+        obtenerCoordenadas()
+            .then((coordenadas) => {
+                document.getElementById("ubicacion-latitud").value =
+                    coordenadas.latitude.toFixed(7);
+                document.getElementById("ubicacion-longitud").value =
+                    coordenadas.longitude.toFixed(7);
+                mostrarEstado("estado-ubicacion", "Coordenadas GPS listas para guardar");
+            })
+            .catch((error) => mostrarEstado("estado-ubicacion", error.message, true));
+    }
+
+    async function cambiarEstadoTrabajador(trabajador) {
+        if (!window.confirm(
+            `${trabajador.activo ? "¿Pausar" : "Reactivar"} el acceso de ${trabajador.nombre_completo}?`,
+        )) return;
+        const activo = !trabajador.activo;
+        const query = new URLSearchParams({ activo: String(activo) });
+        const respuesta = await fetch(
+            `${API_URL}/trabajadores/${trabajador.id}/estado?${query}`,
+            { method: "PATCH", headers: encabezadosAutenticados() },
+        );
+        const datos = await respuesta.json();
+        if (!respuesta.ok) throw new Error(datos.detail || "No se pudo actualizar el trabajador");
+        await cargarTrabajadores();
+    }
+
+    async function crearTrabajador(evento) {
+        evento.preventDefault();
+        if (!ubicacionesCargadas) {
+            try {
+                await cargarUbicaciones();
+            } catch (error) {
+                mostrarEstado("estado-trabajador", error.message, true);
+                return;
+            }
+        }
+        const formulario = evento.currentTarget;
+        const datos = Object.fromEntries(new FormData(formulario));
+        const foto = datos.foto;
+        delete datos.foto;
+        const ubicacionIds = leerUbicacionesEditor("ubicaciones-nuevo");
+        if (datos.rol === "trabajador" && ubicacionIds.length === 0) {
+            mostrarEstado("estado-trabajador", "Asigna al menos una sede u obra para este trabajador.", true);
+            return;
+        }
+        const horarios = leerHorarioEditor("horario-nuevo");
+        const errorHorario = validarHorario(horarios);
+        if (errorHorario) {
+            mostrarEstado("estado-trabajador", errorHorario, true);
+            return;
+        }
+        if (!datos.cargo) delete datos.cargo;
+        if (!foto || foto.size === 0) {
+            mostrarEstado("estado-trabajador", "Selecciona una foto de referencia para continuar.", true);
+            return;
+        }
+        if (foto.size > 5 * 1024 * 1024) {
+            mostrarEstado("estado-trabajador", "La foto no puede superar 5 MB.", true);
+            return;
+        }
+
+        let cuentaCreada = false;
+        let fotoGuardada = false;
+        let horarioGuardado = false;
+        try {
+            const respuesta = await fetch(`${API_URL}/trabajadores/`, {
+                method: "POST",
+                headers: { ...encabezadosAutenticados(), "Content-Type": "application/json" },
+                body: JSON.stringify(datos),
+            });
+            const trabajador = await respuesta.json();
+            if (!respuesta.ok) throw new Error(trabajador.detail || "No se pudo crear el trabajador");
+            cuentaCreada = true;
+
+            const carga = new FormData();
+            carga.append("archivo", foto);
+            const respuestaFoto = await fetch(
+                `${API_URL}/trabajadores/${trabajador.id}/foto-referencia`,
+                { method: "POST", headers: encabezadosAutenticados(), body: carga },
+            );
+            if (!respuestaFoto.ok) {
+                const errorFoto = await respuestaFoto.json();
+                throw new Error(
+                    `Cuenta creada, pero la foto no se guardó: ${errorFoto.detail || "error"}. Puedes cargarla desde la tabla.`,
+                );
+            }
+            fotoGuardada = true;
+            const respuestaHorario = await fetch(`${API_URL}/trabajadores/${trabajador.id}/horarios`, {
+                method: "PUT",
+                headers: { ...encabezadosAutenticados(), "Content-Type": "application/json" },
+                body: JSON.stringify({ horarios }),
+            });
+            const resultadoHorario = await respuestaHorario.json();
+            if (!respuestaHorario.ok) {
+                throw new Error(
+                    `La cuenta y la foto se guardaron, pero el horario no: ${resultadoHorario.detail || "error"}. Edita el perfil para reintentar.`,
+                );
+            }
+            horarioGuardado = true;
+            const respuestaUbicaciones = await fetch(`${API_URL}/trabajadores/${trabajador.id}/ubicaciones`, {
+                method: "PUT",
+                headers: { ...encabezadosAutenticados(), "Content-Type": "application/json" },
+                body: JSON.stringify({ ubicacion_ids: ubicacionIds }),
+            });
+            const resultadoUbicaciones = await respuestaUbicaciones.json();
+            if (!respuestaUbicaciones.ok) {
+                throw new Error(
+                    `La cuenta y el horario se guardaron, pero las sedes no: ${resultadoUbicaciones.detail || "error"}. Edita el perfil para reintentar.`,
+                );
+            }
+
+            formulario.reset();
+            renderizarEditorHorario("horario-nuevo");
+            renderizarEditorUbicaciones("ubicaciones-nuevo");
+            mostrarEstado("estado-trabajador", `Trabajador ${trabajador.nombre_completo} creado`);
+            await cargarTrabajadores();
+        } catch (error) {
+            mostrarEstado(
+                "estado-trabajador",
+                cuentaCreada && fotoGuardada && horarioGuardado && !error.message.startsWith("La cuenta y el horario")
+                    ? `La cuenta, la foto y el horario se guardaron, pero no se pudieron terminar las sedes: ${error.message}. Edita el perfil para reintentar.`
+                    : error.message,
+                true,
+            );
+            if (cuentaCreada) await cargarTrabajadores();
+        }
+    }
+
+    async function cargarUbicaciones() {
+        const respuesta = await fetch(`${API_URL}/asistencia/ubicaciones`, {
+            headers: encabezadosAutenticados(),
+        });
+        if (!respuesta.ok) throw new Error("No se pudieron cargar las ubicaciones");
+        const ubicaciones = await respuesta.json();
+        listaUbicaciones = ubicaciones;
+        ubicacionesCargadas = true;
+        renderizarEditorUbicaciones("ubicaciones-nuevo");
+        if (trabajadorEditando) {
+            renderizarEditorUbicaciones("ubicaciones-editar", trabajadorEditando.ubicaciones || []);
+        }
+        const cuerpo = document.querySelector("#tabla-ubicaciones tbody");
+        cuerpo.replaceChildren();
+        for (const ubicacion of ubicaciones) {
+            const fila = document.createElement("tr");
+            for (const valor of [
+                ubicacion.nombre,
+                `${ubicacion.latitud}, ${ubicacion.longitud}`,
+                `${ubicacion.radio_metros} m`,
+            ]) {
+                const celda = document.createElement("td");
+                celda.textContent = valor;
+                fila.append(celda);
+            }
+            const celdaAccion = document.createElement("td");
+            const boton = document.createElement("button");
+            boton.type = "button";
+            boton.textContent = "Eliminar";
+            boton.addEventListener("click", () => eliminarUbicacion(ubicacion.id));
+            celdaAccion.append(boton);
+            fila.append(celdaAccion);
+            cuerpo.append(fila);
+        }
+    }
+
+    async function crearUbicacion(evento) {
+        evento.preventDefault();
+        const formulario = evento.currentTarget;
+        const datos = Object.fromEntries(new FormData(formulario));
+        datos.latitud = Number(datos.latitud);
+        datos.longitud = Number(datos.longitud);
+        datos.radio_metros = Number(datos.radio_metros);
+        try {
+            const respuesta = await fetch(`${API_URL}/asistencia/ubicaciones`, {
+                method: "POST",
+                headers: { ...encabezadosAutenticados(), "Content-Type": "application/json" },
+                body: JSON.stringify(datos),
+            });
+            const resultado = await respuesta.json();
+            if (!respuesta.ok) throw new Error(resultado.detail || "No se pudo guardar la ubicación");
+            formulario.reset();
+            mostrarEstado("estado-ubicacion", "Ubicación agregada correctamente");
+            await cargarUbicaciones();
+        } catch (error) {
+            mostrarEstado("estado-ubicacion", error.message, true);
+        }
+    }
+
+    async function eliminarUbicacion(id) {
+        if (!window.confirm("¿Eliminar esta sede del listado de ubicaciones válidas?")) return;
+        try {
+            const respuesta = await fetch(`${API_URL}/asistencia/ubicaciones/${id}`, {
+                method: "DELETE",
+                headers: encabezadosAutenticados(),
+            });
+            if (!respuesta.ok) {
+                const error = await respuesta.json();
+                throw new Error(error.detail || "No se pudo eliminar la ubicación");
+            }
+            await cargarUbicaciones();
+        } catch (error) {
+            mostrarEstado("estado-ubicacion", error.message, true);
+        }
+    }
+
+    function obtenerCoordenadas() {
+        return new Promise((resolve, reject) => {
+            if (!navigator.geolocation) {
+                reject(new Error("Este navegador no permite obtener la ubicación"));
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                (posicion) => resolve(posicion.coords),
+                (error) => {
+                    const mensajes = {
+                        1: "Debes permitir el acceso a la ubicación",
+                        2: "No se pudo determinar la ubicación del dispositivo",
+                        3: "La solicitud de ubicación agotó el tiempo de espera",
+                    };
+                    reject(new Error(mensajes[error.code] || "Error al obtener la ubicación"));
+                },
+                { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 },
+            );
+        });
+    }
+
+    async function marcarAsistencia(evento) {
+        evento.preventDefault();
+        if (!token || !trabajadorActual) {
+            mostrarEstado("estado-marcacion", "Inicia sesión para marcar asistencia", true);
+            return;
+        }
+
+        const foto = document.getElementById("foto-marcacion").files[0];
+        if (!foto) {
+            mostrarEstado("estado-marcacion", "Selecciona una foto para continuar", true);
+            return;
+        }
+
+        const boton = document.getElementById("boton-marcacion");
+        boton.disabled = true;
+        mostrarEstado("estado-marcacion", "Obteniendo ubicación GPS…");
+
+        try {
+            const coordenadas = await obtenerCoordenadas();
+            const formulario = new FormData();
+            formulario.append("trabajador_id", String(trabajadorActual.id));
+            formulario.append("tipo", document.getElementById("tipo-marcacion").value);
+            formulario.append("latitud", String(coordenadas.latitude));
+            formulario.append("longitud", String(coordenadas.longitude));
+            formulario.append("foto", foto);
+
+            const respuesta = await fetch(`${API_URL}/asistencia/marcar`, {
+                method: "POST",
+                headers: encabezadosAutenticados(),
+                body: formulario,
+            });
+            const datos = await respuesta.json();
+            if (!respuesta.ok) {
+                throw new Error(datos.detail || "No se pudo registrar la asistencia");
+            }
+
+            const resultadoUbicacion = datos.ubicacion_valida
+                ? "Ubicación dentro del perímetro"
+                : "Ubicación fuera del perímetro (marcación observada)";
+            const resultadoIdentidad = datos.identidad_verificada
+                ? "Identidad verificada"
+                : "Identidad no verificada";
+            const resultadoHorario = etiquetaHorario(
+                datos.horario_estado,
+                datos.minutos_tardanza,
+            );
+            const observada = !datos.ubicacion_valida || !datos.identidad_verificada ||
+                !["puntual", "anticipada"].includes(datos.horario_estado);
+            mostrarEstado(
+                "estado-marcacion",
+                `Marcación registrada. ${resultadoHorario}. ${resultadoUbicacion}. ${resultadoIdentidad}.`,
+                observada,
+            );
+            document.getElementById("foto-marcacion").value = "";
+            await Promise.allSettled([cargarResumen(), cargarHistorial()]);
+        } catch (error) {
+            mostrarEstado("estado-marcacion", `No se pudo marcar: ${error.message}`, true);
+        } finally {
+            boton.disabled = false;
+        }
+    }
+
+    async function exportarReporteHoras() {
+        const idTrabajador = document.getElementById("id-trabajador").value;
+        if (!idTrabajador) return;
+        const query = new URLSearchParams();
+        const desde = document.getElementById("desde-reporte").value;
+        const hasta = document.getElementById("hasta-reporte").value;
+        if (desde) query.set("desde", desde);
+        if (hasta) query.set("hasta", hasta);
+
+        try {
+            const respuesta = await fetch(
+                `${API_URL}/asistencia/reporte-horas/${idTrabajador}/exportar-excel?${query}`,
+                { headers: encabezadosAutenticados() },
+            );
+            if (!respuesta.ok) {
+                const error = await respuesta.json();
+                throw new Error(error.detail || "No se pudo generar el Excel");
+            }
+            const archivo = URL.createObjectURL(await respuesta.blob());
+            const enlace = document.createElement("a");
+            enlace.href = archivo;
+            enlace.download = `reporte_horas_trabajador_${idTrabajador}.xlsx`;
+            enlace.click();
+            setTimeout(() => URL.revokeObjectURL(archivo), 1000);
+        } catch (error) {
+            document.getElementById("total-horas").textContent = error.message;
+        }
+    }
+
+    async function cargarHistorial() {
+        const idTrabajador = document.getElementById("id-historial").value;
+        if (!idTrabajador) return;
+        const query = new URLSearchParams();
+        const desde = document.getElementById("desde-historial").value;
+        const hasta = document.getElementById("hasta-historial").value;
+        if (desde) query.set("desde", desde);
+        if (hasta) query.set("hasta", hasta);
+
+        try {
+            const respuesta = await fetch(
+                `${API_URL}/asistencia/historial/${idTrabajador}?${query}`,
+                { headers: encabezadosAutenticados() },
+            );
+            const datos = await respuesta.json();
+            if (!respuesta.ok) throw new Error(datos.detail || "No se pudo cargar el historial");
+
+            const cuerpo = document.querySelector("#tabla-historial tbody");
+            cuerpo.replaceChildren();
+            for (const marca of datos) {
+                const fila = document.createElement("tr");
+                const valores = [
+                    new Date(marca.fecha_hora).toLocaleString(),
+                    marca.tipo,
+                    marca.horario_entrada_programada && marca.horario_salida_programada
+                        ? `${marca.horario_entrada_programada}–${marca.horario_salida_programada}`
+                        : "—",
+                    etiquetaHorario(marca.horario_estado, marca.minutos_tardanza),
+                    marca.distancia_metros == null ? "—" : `${marca.distancia_metros} m`,
+                    marca.ubicacion_valida ? "Válida" : "Observada",
+                    marca.identidad_verificada ? "Verificada" : "No verificada",
+                    marca.probabilidad_tardanza == null
+                        ? "—"
+                        : `${(marca.probabilidad_tardanza * 100).toFixed(1)}%`,
+                ];
+                for (const valor of valores) {
+                    const celda = document.createElement("td");
+                    celda.textContent = valor;
+                    fila.append(celda);
+                }
+                cuerpo.append(fila);
+            }
+            if (trabajadorActual.rol !== "admin") {
+                document.getElementById("kpi-identidad").textContent =
+                    datos.length === 0
+                        ? "Sin datos"
+                        : datos[0].identidad_verificada ? "Verificada" : "Revisar";
+            }
+            mostrarEstado("estado-historial", `${datos.length} marcaciones encontradas`);
+        } catch (error) {
+            mostrarEstado("estado-historial", error.message, true);
+        }
+    }
+
+    async function cargarReporteHoras() {
+        const idTrabajador = document.getElementById("id-trabajador").value;
+        if (!idTrabajador) return;
+        const query = new URLSearchParams();
+        const desde = document.getElementById("desde-reporte").value;
+        const hasta = document.getElementById("hasta-reporte").value;
+        if (desde) query.set("desde", desde);
+        if (hasta) query.set("hasta", hasta);
+        const respuesta = await fetch(`${API_URL}/asistencia/reporte-horas/${idTrabajador}?${query}`, {
+            headers: { "Authorization": `Bearer ${token}` },
+        });
+
+        if (!respuesta.ok) {
+            alert("Inicia sesión primero o revisa el ID del trabajador");
+            return;
+        }
+
+        const datos = await respuesta.json();
+        const tbody = document.querySelector("#tabla-horas tbody");
+        tbody.innerHTML = "";
+
+        datos.dias.forEach(dia => {
+            const fila = document.createElement("tr");
+            for (const valor of [
+                dia.fecha,
+                dia.hora_entrada ?? "-",
+                dia.hora_salida ?? "-",
+                dia.horas_trabajadas ?? "-",
+                etiquetasHorarioReporte(dia.estado_horario),
+                dia.minutos_tardanza ?? 0,
+            ]) {
+                const celda = document.createElement("td");
+                celda.textContent = valor;
+                fila.append(celda);
+            }
+            tbody.appendChild(fila);
+        });
+
+        document.getElementById("total-horas").innerText =
+            `Total del periodo: ${datos.total_horas_periodo} horas`;
+    }
+
+    async function cargarAlertas() {
+        const umbral = document.getElementById("umbral").value;
+
+        const respuesta = await fetch(`${API_URL}/asistencia/alertas-tardanza?umbral=${umbral}`, {
+            headers: { "Authorization": `Bearer ${token}` },
+        });
+
+        if (!respuesta.ok) {
+            alert("Inicia sesión primero");
+            return;
+        }
+
+        const datos = await respuesta.json();
+        const tbody = document.querySelector("#tabla-alertas tbody");
+        tbody.innerHTML = "";
+
+        datos.alertas.forEach(alerta => {
+            const fila = document.createElement("tr");
+            const claseUbicacion = alerta.ubicacion_valida ? "badge-ok" : "badge-fail";
+            const textoUbicacion = alerta.ubicacion_valida ? "Válida" : "Fuera de rango";
+            for (const [indice, valor] of [
+                alerta.nombre_completo,
+                new Date(alerta.fecha_hora).toLocaleString(),
+                `${(alerta.probabilidad_tardanza * 100).toFixed(1)}%`,
+                textoUbicacion,
+            ].entries()) {
+                const celda = document.createElement("td");
+                celda.textContent = valor;
+                if (indice === 3) celda.className = claseUbicacion;
+                fila.append(celda);
+            }
+            tbody.appendChild(fila);
+        });
+
+        if (datos.alertas.length === 0) {
+            tbody.innerHTML = "<tr><td colspan='4'>Sin alertas con ese umbral</td></tr>";
+        }
+    }
+</script>
+</body>
+</html>
